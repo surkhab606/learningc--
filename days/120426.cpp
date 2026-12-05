@@ -1,22 +1,21 @@
 #include <iostream>
-#include <string>
 
 int main() {
+    float a, b, c;
+    std::cin >> a >> b >> c; 
+    float totalLiters = a + b + c; 
     
-    std::string name;
-    std::string result;
-    std::cin >> name;
+    float i, j, k;
+    std::cin >> i >> j >> k; 
+    float totalParts = i + j + k;
     
-    //take the first character and immediately add that to result
-    result += name[0];
     
-    //when we read a '-' we need to immediately add the next character to the result. and then repeat until endofstring
-    for (int i = 1; i < name.length(); i++) {
-        if(name[i] == '-') {
-            result += name[i + 1];
-        }
-    }
+    float leftoveri = (totalLiters / totalParts) * i;
+    float leftoverj = (totalLiters / totalParts) * j;
+    float leftoverk = (totalLiters / totalParts) * k;
     
-    std::cout << result; 
-    return 0; 
+    std::cout << leftoveri - a << " " << leftoverj - b << " " << leftoverk - c;
+    
+    
+    return 0;
 }
