@@ -1,55 +1,37 @@
-namespace targets {
+#include <string>
+#include <vector>
 
-    class Alien {
-        public:
-            int x_coordinate;
-            int y_coordinate;
-            Alien(int x, int y) {
-                x_coordinate = x;
-                y_coordinate = y;
-            }
+namespace election {
 
-            int get_health() {
-                return health;
-            }
 
-            bool hit() {
-                if (health > 0) {
-                    health -= 1;
-                    return true;
-                }
-                return false; 
-            }
-
-            bool is_alive() {
-                if (health > 0) {
-                    return true;
-                }
-
-                else {
-                    return false;
-                }
-            }
-
-            bool teleport(int x_new, int y_new) {
-                x_coordinate = x_new;
-                y_coordinate = y_new; 
-                return true;
-            }
-
-            bool collision_detection(Alien other_alien) {
-                if(x_coordinate == other_alien.x_coordinate && y_coordinate == other_alien.y_coordinate)  {
-                    return true;
-                }
-
-                else {
-                    return false;
-                }
-            }
-        
-        private:
-            int health = 3;
-    };
+struct ElectionResult {
     
+    std::string name{};
+    
+    int votes{};
+};
 
-}   
+int vote_count(ElectionResult& candidate) {
+        return candidate.votes;
+}
+
+void increment_vote_count(ElectionResult& candidate, int votes) {
+        candidate.votes += votes;
+}
+
+ElectionResult& determine_result(std::vector<ElectionResult>& final_count) {
+    int best_votes = -1000;
+    int currentWinnerIndex = -1000;
+    for (int i = 0; i < final_count.size(); i++) {
+        if (final_count[i].votes > best_votes) {
+            best_votes = final_count[i].votes;
+            currentWinnerIndex = i; 
+        }
+    }
+    final_count[currentWinnerIndex].name = "President " + final_count[currentWinnerIndex].name; 
+    
+    return final_count[currentWinnerIndex]; 
+}
+
+
+}  
